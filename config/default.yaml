@@ -1,0 +1,45 @@
+# Default configuration for trader2
+
+project:
+  name: "trader2"
+  version: "0.1.0"
+  environment: "development"  # development, staging, production
+
+data:
+  source: "binance"  # binance, ccxt
+  quote_currency: "EUR"  # EUR, USDT, USD
+  storage:
+    backend: "parquet"  # parquet, hdf5
+    path: "data/"
+    compression: "snappy"
+  cache:
+    enabled: true
+    max_size_mb: 1024
+    ttl_seconds: 3600
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "json"  # json, text
+  path: "logs/"
+  rotation: "daily"
+  retention_days: 30
+  console_output: true
+
+backtesting:
+  initial_capital: 10000.0
+  commission: 0.001  # 0.1%
+  slippage: 0.0005  # 0.05%
+
+risk:
+  max_position_size: 0.1  # 10% of portfolio per position
+  max_leverage: 1.0
+  max_drawdown: 0.2  # 20%
+  daily_loss_limit: 0.05  # 5%
+
+# Exchange configuration (no secrets - use environment variables)
+exchange:
+  binance:
+    testnet: false
+    rate_limit: true
+    enable_rate_limit: true
+    timeout: 30000
